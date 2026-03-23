@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vehicle_repair_web" name="Purchase Orders List">
+        <t t-call="website.layout">
+            <div class="oe_structure">
+                <div class="container">
+                    <h3 style="margin:10px">Vehicle Repair Details</h3>
+
+                            <t t-foreach="records" t-as="order" t-key="records.id">
+
+                                <br/>
+                            <div class="d-flex flex-row align-items-center">
+
+                                <div class="oe_product_image position-relative overflow-hidden me-3" style="flex: 0 0 50%">
+                                    <span t-field="order.image" t-options='{"widget": "image", "class": "img-fluid img-thumbnail"}'/>
+                                </div>
+
+                                <div class="o_wsale_product_information" style="flex: 1;">
+                                    <div class="o_wsale_product_info_attributes_wrapper">
+                                        <div class="o_wsale_product_information_text">
+                                            <h2 style="margin-top:0px">
+                                               <t t-esc="order.veh_model.name"/>
+                                            </h2>
+                                            <br></br>
+                                            <div class="oe_subdescription_wrapper">
+                                                <div class="oe_subdescription text-muted small" contenteditable="false">
+                                                    <h4>
+                                                        <p>Vehicle Number :     <t t-esc="order.veh_num"/></p>
+
+                                                    </h4>
+                                                    <h4>
+                                                        <p>Vehicle Type :       <t t-esc="order.vehicle_types.name"/></p>
+
+                                                    </h4>
+                                                    <h4>
+                                                        <p>Customer :       <t t-esc="order.partner_id.name"/></p>
+
+                                                    </h4>
+                                                    <h4>
+                                                        <p>Company :        <t t-esc="order.company_id.name"/></p>
+
+                                                    </h4>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            </t>
+
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

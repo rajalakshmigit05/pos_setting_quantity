@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="vehicles" model="ir.actions.act_window">
+            <field name="name">Vehicle Repair</field>
+            <field name="res_model">vehicle.repair</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Repair
+                </p>
+            </field>
+        </record>
+
+        <record id="vehicle_repair_list" model="ir.ui.view">
+            <field name="name">vehicle.repair.list</field>
+            <field name="model">vehicle.repair</field>
+            <field name="arch" type="xml">
+                <list string="Repair List" decoration-danger="state == 'in_progress' and delivery_date == today_date"
+                                          decoration-warning="state == 'in_progress' and delivery_date == tomorrow" >
+                    <field name="number"
+                    />
+                <field name="partner_id" string="Customer"/>
+                    <field name="vehicle_types" string="Vehicle Type"/>
+                    <field name="state" string="State"/>
+
+                    <field name="delivery_date" string="delivery date"/>
+
+                    <button name="action_view_record"
+                    type="object"
+                    string="View"
+                    help="View this record in detail"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="vehicle_repair_form" model="ir.ui.view">
+            <field name="name">vehicle.repair.form</field>
+            <field name="model">vehicle.repair</field>
+            <field name="arch" type="xml">
+                <form string="repair_form">
+                    <sheet>
+                     <div class="oe_button_box" name="button_box">
+                    <button name="action_view_invoice"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-pencil-square-o"
+                       string="Invoice"
+                    invisible="state in ['draft','done','cancel']">
+                    </button>
+                </div>
+
+                       <header>
+                        <widget name="web_ribbon" title="Paid" bg_color="text-bg-success" invisible="state in ['draft','in_progress','cancel']"/>
+
+                        <button name="action_in_progress"
+                            type="object"
+                            string="Confirm"
+                            class="btn-primary" invisible="state != 'draft'"
+                            />
+                        <button name="action_ready"
+                            type="object"
+                            string="Ready for Delivery"
+                            class="btn-primary" invisible="state != 'in_progress'"
+                            />
+                           <button name="action_done"
+                            type="object"
+                            string="Done"
+                            class="btn-primary" invisible="state != 'ready for delivery'"
+                            />
+                           <button name="create_new_invoice" string="Create Invoice" type="object" class="oe_highlight" invisible="state != 'in_progress'" />
+                           <button name="action_send_email" type="object" string="Send Email" class="oe_highlight"/>
+
+                       <field name="state"
+               widget="statusbar"
+               options="{'clickable': '1'}" />
+                   </header>
+
+                           <div class="oe_title">
+                            <h1>
+                                <field name="number" string="Reference"/>
+                            </h1>
+                         </div>
+                            <group>
+                            <group>
+
+                            <field name="partner_id" string="Customer" context="{'show_address': 1}" readonly="state == 'in_progress'"/>
+                                <field name="company_id" string="Company"/>
+<!--                                <field name="name"/>-->
+                            <field name="user_id" readonly="state == 'in_progress'"/>
+                            <field name="vehicle_types" string="Vehicle Type" readonly="state == 'in_progress'"/>
+                                <field name="veh_model" string="Vehicle Model" readonly="state == 'in_progress'"/>
+                            <field name="veh_num" string="Vehicle Number" readonly="state == 'in_progress'"/>
+                            <field name="image" widget="binary" filename="attachment_filename"/>
+                            <field name="image_name" invisible="1"/>
+                            <field name="mobile" string="Mobile"/>
+                            <field name="active" string="Active"/>
+                            <field name="labor_total" invisible="1"/>
+                            </group>
+                                <group>
+                            <field name="date_start" string="Start Date"/>
+                            <field name="duration_days" string="Duration"/>
+                            <field name="delivery_date" string="Delivery Date" invisible="state != 'done'"/>
+                            <field name="service_type" string="Service Type"/>
+                            <field name="estimated_amount" string="Estimated Amount"/>
+                             <field name="repair_tags" string="Service Tags"/>
+                            <field name="product_temp" string="product"/>
+<!--                            <field name="paid_wid"/>-->
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Customer Complaint">
+                            <group>
+                                <field name="customer_complaint" string="Customer Complaint"/>
+                            </group>
+                        </page>
+                        <page string="Labor Cost" invisible="service_type != 'paid'">
+                            <field name="line_id">
+                            <list
+                                editable="bottom">
+                                 <field name="details"/>
+                                <field name="employee"/>
+                                <field name="hours_spent"/>
+                                <field name="hourly_wage" />
+                                <field name="sub_total" sum="total_sum_fields"/>
+                            </list>
+                            </field>
+                        </page>
+                            <page string="Consumed Parts">
+                            <field name="l_id">
+                            <list
+                                string="labor Order Lines"
+                                editable="bottom">
+                                <field name="product"/>
+                                <field name="quantity" />
+                                <field name="unit_price"/>
+                                <field name="sub_totals" sum="total_sum_field"/>
+<!--                                <field name="total_sum_field" invisible="1"/>-->
+                            </list>
+                            </field>
+                        </page>
+                        <page string="Sale Order">
+<!--                            <field name="l_id">-->
+                            <list
+                                string="Sale Order Lines"
+                                editable="bottom">
+                                <field name="s_id"/>
+
+<!--                                <field name="quantity" />-->
+<!--                                <field name="unit_price"/>-->
+<!--                                <field name="sub_totals" sum="total_sum_field"/>-->
+                            </list>
+<!--                            </field>-->
+                        </page>
+                    </notebook>
+                     </sheet>
+                    <chatter/>
+
+                </form>
+            </field>
+        </record>
+        <record id="repair_search" model="ir.ui.view">
+            <field name="name">vehicle.repair.search</field>
+            <field name="model">vehicle.repair</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="number" string="Reference"/>
+                    <field name="veh_num" string="Vehicle Number"/>
+                    <field name="partner_id" string="Customer"/>
+                    <field name="user_id"/>
+                    <field name="vehicle_types" string="Vehicle Type"/>
+                    <filter name="state" string="Draft" domain="[('state','=','draft')]"/>
+                    <filter name="state" string="In Progress" domain="[('state','=','in_progress')]"/>
+                    <filter name="state" string="Ready for Delivery" domain="[('state','=','ready for delivery')]"/>
+                    <filter name="state" string="Done" domain="[('state','=','done')]"/>
+                    <filter name="state" string="Cancel" domain="[('state','=','cancel')]"/>
+                    <filter name="active" string="Archived" domain="[('active','=',False)]"/>
+                    <separator/>
+
+
+                    <group name="groupbycustomer">
+                        <filter name="group_by_partner_id" string="Customer" context="{'group_by':'partner_id'}"/>
+                    </group>
+                    <group name="groupbyuser">
+                        <filter name="group_by_user_ids" string="Responsible User" context="{'group_by':'user_id'}"/>
+                    </group>
+                    <group name="groupbystate">
+                        <filter name="group_by_state" string="State" context="{'group_by':'state'}"/>
+                    </group>
+                    <group name="groupbyvehicle_types">
+                        <filter name="group_by_vehicle_types" string="vehicle Types" context="{'group_by':'vehicle_types'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <record id="repair_tag" model="ir.actions.act_window">
+            <field name="name">Vehicle Repair Tags</field>
+            <field name="res_model">vehicle.repair.tag</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Repair Tags
+                </p>
+            </field>
+        </record>
+
+
+
+
+        <record id="repairs_tags_list" model="ir.ui.view">
+            <field name="name">vehicle.repair.tag.list</field>
+            <field name="model">vehicle.repair.tag</field>
+            <field name="arch" type="xml">
+                <list string="Repair Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="reporting_vehicle" model="ir.actions.act_window">
+            <field name="name">Vehicle Repair Reporting</field>
+            <field name="res_model">vehicle.repair.reporting</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Repair Reporting
+                </p>
+            </field>
+        </record>
+        <record id="view_wizard_reporting_form" model="ir.ui.view">
+        <field name="name">vehicle.repair.reporting.form</field>
+        <field name="model">vehicle.repair.reporting</field>
+        <field name="arch" type="xml">
+            <form string="Repair Wizard">
+                <group>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="partner_id" widget="many2many_tags"/>
+                    <field name="user_id" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="print_report" string="Print" type="object" class="btn-primary"/>
+                     <button name="action_print_xlsx" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <record id="email_template" model="mail.template">
+                <field name="subject">Template e-mail</field>
+                <field name="model">vehicle.repair</field>
+                <field name="email_from">{{object.company_id.email}}</field>
+                <field name="model_id" ref="vehicle_repair_management.model_vehicle_repair"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html"><![CDATA[
+                            <h2>
+                                Hi,
+                                <t t-out="object.partner_id.name"/>
+                            </h2>
+                            <div>
+                                <p>
+                        Your vehicle is ready for delivery :).
+                        Total : <b><t t-out="object.cost_email"/></b>
+                    </p>
+                            </div>
+            ]]>
+            </field>
+    </record>
+</odoo>
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <menuitem
+            id="vehicle"
+            name="Vehicle"
+            sequence="5"
+        />
+        <menuitem
+            id="repair"
+            name="Repair"
+            parent="vehicle"
+            action="vehicles"
+            sequence="10"
+        />
+        <menuitem id="repair_tags"
+                  name="Repair Tags"
+                  parent="vehicle"
+                  action="repair_tag"
+                  sequence="15"
+        />
+        <menuitem id="reporting"
+                  name="Reporting"
+                  parent="vehicle"
+                  action="reporting_vehicle"
+                  sequence="20"
+        />
+    </data>
+</odoo>

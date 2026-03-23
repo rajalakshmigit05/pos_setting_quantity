@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<data>
+<record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.my.blog</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field string="Vehicles" name="vehicle_count" widget="statinfo" invisible="True"/>
+                        <field name="state"
+               widget="statusbar"
+               options="{'clickable': '1'}" />
+
+            </xpath>
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                         type="object"
+                         icon="fa-taxi"
+                         name="action_get_vehicles_record">
+                            <field string="Vehicles" name="vehicle_count" widget="statinfo"/>
+                </button>
+            </div>
+            <xpath expr="//sheet" position="before">
+                       <div>
+
+                           <button class="btn btn-primary"
+                         type="object"
+                         icon="fa-taxi"
+                         name="action_vehicles_repair"
+                          string="Vehicle Service" >
+                </button>
+                       </div>
+           </xpath>
+            <field name="website" position="after">
+                <field name="tolerance" widget="percentage" />
+            </field>
+            <field name="tolerance" position="after">
+            <field name="product_record">
+                <list string="productlist" editable="bottom">
+                    <field name="product_tmpl_id"/>
+                </list>
+            </field>
+            </field>
+
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="bool_value" string="Boolean"/>
+            </xpath>
+
+            <field name="bool_value" position="after">
+                <field name="count_value" invisible="bool_value != True"/>
+            </field>
+            <xpath expr="//field[@name='count_value']" position="after">
+                <field name="allowed_product_id" string="Allowed Products" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+    </data>
+</odoo>
+
+

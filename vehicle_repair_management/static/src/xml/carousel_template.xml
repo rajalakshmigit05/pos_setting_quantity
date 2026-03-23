@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<templates xml:space="preserve">
+    <t t-name="dynamic_snippet.category_data">
+                <h3 class="section_heading text-center" style="margin:30px">Top 4 Vehicles</h3>
+                <div id="vehicleCarousels" class="container carousel slide" data-bs-ride="carousel" t-att-data-bs-interval="interval">
+                    <div class="carousel-inner" role="listbox" >
+        <t t-foreach="chunkData.categories" t-as="category_group" t-key="category_group.id">
+            <div t-attf-class="carousel-item #{category_group_first ? 'active' : ''}">
+                <div class="row">
+                    <t t-foreach="category_group" t-as="category" t-key="category.id">
+                        <div class="block col-md-3">
+
+                                            <div class="card-group">
+
+                                                <div class="card">
+                                                <a t-attf-href="/purchaseorders/#{category.id}">
+                                                    <img t-if="category.image"
+                                                         t-att-src="'data:image/png;base64,' + category.image"
+                                                         class="card-img-top"
+                                         style="max-width: 300px; max-height: 300px;"/>
+                                                </a>
+                                            </div>
+                                            <div class="p-3">
+                                                <p><strong>Vehicle Number:</strong> <t t-esc="category.veh_num"/></p>
+                                                <p><strong>Vehicle Type:</strong> <t t-esc="category.vehicle_types"/></p>
+                                                <p><strong>Customer:</strong>
+                                                    <t t-esc="category.partner_id ? category.partner_id[1] : ''"/>
+                                                </p>
+                                                <p><strong>Company:</strong>
+                                                    <t t-esc="category.company_id ? category.company_id[1] : ''"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+
+                                                        <button class="carousel-control-prev" type="button" data-bs-target="#vehicleCarousels" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(1);"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#vehicleCarousels" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(1);"></span>
+                    </button>
+<!--            </div>-->
+
+
+<!--        </section>-->
+</div>
+    </t>
+</templates>

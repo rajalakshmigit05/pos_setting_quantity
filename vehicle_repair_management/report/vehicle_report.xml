@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <template id="report_vehicle">
+    <t t-call="web.html_container">
+        <t t-call="web.external_layout">
+            <t t-set="partners" t-value="report_data"/>
+                <t t-set="show_partner_col" t-value="len(partners) > 1"/>
+            <div class="page">
+                <br/>
+                <h2>Vehicle Repair Report</h2>
+
+            <t t-if="show_partner_col == 0">
+
+            <t t-foreach="report_data" t-as="line">
+                <div>
+                <p><strong>Customer</strong></p>
+            <t t-esc="line.get('partner_name')"/>
+                </div><br/>
+                <div>
+                <p><strong>Service Advisor</strong></p>
+            <div t-esc="line.get('user_name')"/>
+                </div><br/>
+        </t>
+
+        </t>
+                <br/>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Vehicle Model</th>
+                            <th>Vehicle Number</th>
+                            <th t-if="show_partner_col">Customer</th>
+                            <th>service advisors</th>
+                            <th>start date</th>
+                            <th>end date</th>
+                            <th>state</th>
+                            <th>vehicle type</th>
+                            <th>service type</th>
+                            <th>estimated amount</th>
+                            <th>total amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="report_data" t-as="line">
+                            <tr>
+                                <td><span t-esc="line.get('model_name')"/></td>
+                                <td><span t-esc="line['veh_num']"/></td>
+                                <td t-if="show_partner_col"><span t-esc="line.get('partner_name')"/></td>
+                                <td><span t-esc="line.get('user_name')"/></td>
+                                <td><span t-esc="line['date_start']"/></td>
+                                <td><span t-esc="line['delivery_date']"/></td>
+                                <td><span t-esc="line['state']"/></td>
+                                <td><span t-esc="line.get('vehicle_type')"/></td>
+                                <td><span t-esc="line['service_type']"/></td>
+                                <td><span t-esc="line['estimated_amount']"/></td>
+                                <td><span t-esc="line['labor_total']"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </t>
+</template>
+</odoo>

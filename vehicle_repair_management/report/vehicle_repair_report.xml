@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vehicle_repair_report_id" model="ir.actions.report">
+        <field name="name">Vehicle Report</field>
+        <field name="model">vehicle.repair</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">vehicle_repair_management.report_vehicle</field>
+        <field name="report_file">vehicle_repair_management.report_vehicle</field>
+        <field name="print_report_name">'Vehicle Report - %s.pdf' % (object.name)</field>
+        <field name="binding_model_id" ref="vehicle_repair_management.model_vehicle_repair"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+</odoo>
+

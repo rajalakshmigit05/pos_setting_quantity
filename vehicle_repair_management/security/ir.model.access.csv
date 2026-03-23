@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vehicle_repair,access.vehicle.repair,model_vehicle_repair,base.group_user,1,1,1,1
+access_vehicle_repair_tag,access.vehicle.repair.tag,model_vehicle_repair_tag,base.group_user,1,1,1,1
+access_vehicle_repair_labor,access.vehicle.repair.labor,model_vehicle_repair_labor,base.group_user,1,1,1,1
+access_vehicle_repair_parts,access.vehicle.repair.parts,model_vehicle_repair_parts,base.group_user,1,1,1,1
+access_vehicle_repair_user,vehicle.repair.user,vehicle_repair_management.model_vehicle_repair,vehicle_repair_management.group_repair_user,1,1,1,0
+access_vehicle_repair_manager,vehicle.repair.manager,vehicle_repair_management.model_vehicle_repair,vehicle_repair_management.group_repair_manager,1,1,1,1
+access_wizard_warning,access.wizard.warning,model_wizard_warning,base.group_user,1,1,1,1
+access_vehicle_repair_reporting,access.vehicle.repair.reporting,model_vehicle_repair_reporting,base.group_user,1,1,1,1
+access_sale_wizard,access.sale.wizard,model_sale_wizard,base.group_user,1,1,1,1
+access_res_config_settings,access.res.config.settings,model_res_config_settings,base.group_user,1,1,1,1
+
+
+
+
+
