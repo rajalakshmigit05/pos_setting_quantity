@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_sale_order_form" model="ir.ui.view">
+        <field name="name">vehicle.sale.order.line.form.view</field>
+        <field name="model">sale.order.line</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                       <button name="action_view_record_form"
+                    type="object"
+                    string="View"
+                    help="View this record in detail"/>
+            </xpath>
+
+
+        </field>
+    </record>
+</odoo>

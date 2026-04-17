@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <menuitem
+            id="loans_id"
+            name="Loan Request"
+            sequence="5"
+        />
+        <menuitem
+            id="loan"
+            name="Loan"
+            parent="loans_id"
+            action="loan_id"
+            sequence="10"
+        />
+    </data>
+</odoo>

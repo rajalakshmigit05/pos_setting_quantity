@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="employee_loan_line_action" model="ir.actions.act_window">
+            <field name="name">Employee Loan Line</field>
+            <field name="res_model">employee.loan.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    loan
+                </p>
+            </field>
+        </record>
+
+        <record id="employee_loan_form" model="ir.ui.view">
+            <field name="name">employee.loan.line.form</field>
+            <field name="model">employee.loan.line</field>
+            <field name="arch" type="xml">
+
+                <form string="loan_form">
+                    <sheet>
+                                <field name="employee_loan"/>
+                                <field name="date"/>
+                                <field name="amount"/>
+                                <field name="paid"/>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+        <record id="loan_list" model="ir.ui.view">
+            <field name="name">employee.loan.list</field>
+            <field name="model">employee.loan.line</field>
+            <field name="arch" type="xml">
+                <list string="Loan List" >
+                       <field name="employee_loan"/>
+                        <field name="date"/>
+                        <field name="amount"/>
+                        <field name="paid"/>
+                </list>
+            </field>
+        </record>
+    </data>
+
+</odoo>

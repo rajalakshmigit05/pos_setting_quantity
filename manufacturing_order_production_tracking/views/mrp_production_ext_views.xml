@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="mrp_production_action" model="ir.actions.act_window">
+            <field name="name">Manufacturing Order Production</field>
+            <field name="res_model">mrp.production.ext</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    mrp
+                </p>
+            </field>
+        </record>
+
+        <record id="mrp_production_form" model="ir.ui.view">
+            <field name="name">mrp.production.ext.form</field>
+            <field name="model">mrp.production.ext</field>
+            <field name="arch" type="xml">
+
+                        <form string="loan_form">
+
+
+                    <header>
+                    <field name="state"
+               widget="statusbar"
+              statusbar_visible="draft,confirmed,in progress,done"/>
+                        <button name="action_confirm"
+                            type="object"
+                            string="Confirm"
+                            class="btn-primary"
+                          invisible="state != 'draft'" />
+                             <button name="action_start_production"
+                            type="object"
+                            string="Start Production"
+                            class="btn-primary"
+                          invisible="state != 'confirmed'"/>
+                        <button name="action_consume"
+                            type="object"
+                            string="Consume Materials"
+                            class="btn-primary"
+                          invisible="state != 'in progress' or consumed_all" />
+                        <button name="mark_as_done"
+                            type="object"
+                            string="Mark as Done"
+                            class="btn-primary"
+                          invisible="state != 'in progress'" />
+                        <button name="partially_produce"
+                            type="object"
+                            string="Produce Partially"
+                            class="btn-primary"
+                          invisible="state != 'confirmed'"  />
+                         </header>
+                    <sheet>
+                    <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                         type="object"
+                          name="action_get_production_record" >
+                            <field string="Production Count" name="production_count" widget="statinfo"/>
+                </button>
+                <button class="oe_stat_button"
+                         type="object"
+                        string="Backorders"
+                          name="action_get_backorder_record" >
+                </button>
+                </div>
+                        <group>
+                            <field name="name" string="Name"/>
+                            <field name="product_ids"/>
+                            <field name="bom_ids"/>
+                            <field name="quantity"/>
+
+                            <field name="planned_date"/>
+                            <field name="total_consumeds"/>
+                            <field name="remaining_materials"/>
+                        </group>
+                        <field name="material_line_ids">
+                            <list
+                                string="Internal Transfer Order Lines"
+                                editable="bottom">
+                                <field name="production_id"/>
+                                <field name="product_id"/>
+                                <field name="required_qty"/>
+                                <field name="avail_qty"/>
+                                <field name="consumed_qty"/>
+                            </list>
+                        </field>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+        <record id="mrp_production_list" model="ir.ui.view">
+            <field name="name">mrp.production.ext.list</field>
+            <field name="model">mrp.production.ext</field>
+            <field name="arch" type="xml">
+                <list string="MRP List" >
+                        <field name="name"/>
+                            <field name="product_ids"/>
+                            <field name="bom_ids" />
+                            <field name="quantity"/>
+                            <field name="planned_date"/>
+
+                </list>
+            </field>
+        </record>
+
+        <record id="mrp_production_line_action" model="ir.actions.act_window">
+            <field name="name">MRP Production lines</field>
+            <field name="res_model">mrp.production.material.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    production lines
+                </p>
+            </field>
+        </record>
+        <record id="mrp_production_line_list" model="ir.ui.view">
+            <field name="name">mrp.production.material.line.list</field>
+            <field name="model">mrp.production.material.line</field>
+            <field name="arch" type="xml">
+                <list string="Request List" >
+                            <field name="production_id" />
+                            <field name="product_id"/>
+                            <field name="required_qty"/>
+                            <field name="avail_qty"/>
+                            <field name="consumed_qty"/>
+                </list>
+            </field>
+        </record>
+        <record id="mrp_production_line_form" model="ir.ui.view">
+            <field name="name">mrp.production.material.line.form</field>
+            <field name="model">mrp.production.material.line</field>
+            <field name="arch" type="xml">
+
+                <form string="loan_form">
+                    <sheet>
+                        <group>
+                            <field name="production_id" />
+                            <field name="product_id"/>
+                            <field name="required_qty"/>
+                            <field name="avail_qty"/>
+                            <field name="consumed_qty"/>
+                        </group>
+                    </sheet>
+
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+    </data>
+
+</odoo>

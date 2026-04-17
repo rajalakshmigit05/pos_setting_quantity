@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+   <t t-name="pos_delete_orderline.ControlButtons"
+      t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+       <xpath expr="//ul[hasclass('info-list')]" position="inside" >
+
+        <t t-if="line.owner_id">
+    <div class="text-muted" style="font-size:12px;">
+        Owner: <t t-esc="line.owner_id"/>
+
+    </div>
+    </t>
+    <t t-else="">
+        <div class="text-muted" style="font-size:12px;">
+            Owner: No Owner
+        </div>
+    </t>
+
+    </xpath>
+  </t>
+</templates>

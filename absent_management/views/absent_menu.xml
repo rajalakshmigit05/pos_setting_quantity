@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <menuitem
+            id="absent_management"
+            name="Absent Management"
+            sequence="5"
+        />
+
+            <menuitem id="absent_records"
+                      name="Absent Records"
+                      parent="absent_management"
+                      action="absent_record"
+                      sequence="10"
+            />
+    </data>
+</odoo>

@@ -16,6 +16,8 @@ class PurchaseOrder(models.Model):
     @api.onchange('line_count')
     def _check_order_line(self):
         for rec in self:
+
+
             if rec.partner_id and rec.partner_id.bool_value:
                 if rec.partner_id.count_value<rec.line_count:
                     raise ValidationError(

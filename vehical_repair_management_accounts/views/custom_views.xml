@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Form view for the custom model -->
+        <record id="view_custom_module_form" model="ir.ui.view">
+            <field name="name">custom.module.model.form</field>
+            <field name="model">custom.module.model</field>
+            <field name="arch" type="xml">
+                <form string="Custom Module Form">
+                    <header>
+                        <!-- Button to trigger the invoice creation -->
+                        <button name="create_custom_invoice" string="Create Invoice" type="object" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="price_unit"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Window action to display the list and form views -->
+        <record id="action_custom_module_model" model="ir.actions.act_window">
+            <field name="name">Custom Invoices</field>
+            <field name="res_model">custom.module.model</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menu item to access the custom module's functionality -->
+        <menuitem id="menu_custom_module_root" name="Custom Invoicing"/>
+        <menuitem id="menu_custom_module_records" name="Records" parent="menu_custom_module_root" action="action_custom_module_model"/>
+
+    </data>
+</odoo>

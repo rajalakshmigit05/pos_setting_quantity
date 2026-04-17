@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+   <record id='account_view_move_form' model='ir.ui.view'>
+    <field name='name'>account.move.form.inherit.sale</field>
+    <field name='model'>account.move</field>
+    <field name='inherit_id' ref='account.view_move_form' />
+    <field name='arch' type='xml'>
+        <field name="partner_id" position="after">
+            <group>
+            <field name="sale_id" string="Sale Orders" widget="many2many_tags"/>
+            </group>
+        </field>
+        <field name="sale_id" position="after">
+
+            <field name="quantity_set" string="Quantity"/>
+
+        </field>
+
+    </field>
+</record>
+</odoo>

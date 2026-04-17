@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="request_id" model="ir.actions.act_window">
+            <field name="name">Material Request</field>
+            <field name="res_model">material.request</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Request
+                </p>
+            </field>
+        </record>
+
+        <record id="vehicle_repair_form" model="ir.ui.view">
+            <field name="name">material.request.form</field>
+            <field name="model">material.request</field>
+            <field name="arch" type="xml">
+                <form string="repair_form">
+                    <header>
+                        <button name="action_reject"
+                            type="object"
+                            string="Reject"
+                            groups="material_request.group_request_head"
+                            class="btn-primary" invisible="state != 'requested head'"
+                            />
+                        <button name="action_request_head"
+                            type="object"
+                            string="Accept as Head"
+                            class="btn-primary" groups="material_request.group_request_head"
+                            invisible="state != 'requested head'"
+                           />
+                        <button name="action_request_manager"
+                            type="object"
+                            string="Accept as Manager"
+                            class="btn-primary" groups="material_request.group_request_manager"
+                            invisible="state != 'requested manager'"
+                           />
+                        <button name="action_request"
+                            type="object"
+                            string="Request Manager"
+                            class="btn-primary" groups="material_request.group_request_users"
+                            invisible="state != 'draft'"
+                           />
+                    </header>
+                    <field name="state"
+               widget="statusbar"
+               options="{'clickable': '1'}" />
+                    <sheet>
+                        <group>
+                            <div class="oe_title">
+                            <h1>
+                                <field name="reference" string="Reference"/>
+                            </h1>
+                         </div>
+
+                        </group>
+                        <group>
+                        <field name="buy_method" />
+                        </group>
+                        <field name="material_records_id" invisible="buy_method == 'internal transfer'">
+
+                            <list
+                                string="Purchase Order Lines"
+                                editable="bottom">
+                                <field name="materials"/>
+                                <field name="vendors"/>
+                                <field name="quantity"/>
+                            </list>
+                        </field>
+                        <field name="material_records_id" invisible="buy_method == 'purchase order'">
+
+                            <list
+                                string="Purchase Order Lines"
+                                editable="bottom">
+                                <field name="materials"/>
+                                <field name="quantity"/>
+                                <field name="source_id" />
+                                <field name="destination_id"/>
+                            </list>
+                        </field>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="vehicle_repair_list" model="ir.ui.view">
+            <field name="name">material.request.form</field>
+            <field name="model">material.request</field>
+            <field name="arch" type="xml">
+                <list string="Request List">
+                    <field name="reference" string="Reference"/>
+                </list>
+            </field>
+        </record>
+    </data>
+
+</odoo>

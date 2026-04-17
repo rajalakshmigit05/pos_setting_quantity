@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<data>
+<record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.my.blog</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="most_sold" />
+            </xpath>
+            <xpath expr="//field[@name='most_sold']" position="after">
+                <field name="total_sold_quantity" />
+            </xpath>
+            <xpath expr="//field[@name='total_sold_quantity']" position="after">
+                <field name="min_sale_price" />
+            </xpath>
+            <xpath expr="//field[@name='min_sale_price']" position="after">
+                <field name="max_sale_price" />
+            </xpath>
+
+        </field>
+    </record>
+    </data>
+</odoo>
+
+

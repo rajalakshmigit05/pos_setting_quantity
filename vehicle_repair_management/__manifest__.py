@@ -9,6 +9,7 @@
             'data/ir_sequence_data.xml',
             'data/vehicle_type_data.xml',
             'data/vehicle_labor_cost_data.xml',
+            'data/ir_cron_data.xml',
             'views/account_move.xml',
             'data/mail_data.xml',
             'views/res_partner_views.xml',

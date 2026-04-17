@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <menuitem
+            id="employee_loan"
+            name="Employee Loan"
+            sequence="5"
+        />
+        <menuitem
+            id="employee_loan_id"
+            name="Employee Loan Form"
+            parent="employee_loan"
+            action="employee_loan_action"
+            sequence="10"
+        />
+<!--           <menuitem-->
+<!--            id="employee_loan_line"-->
+<!--            name="Employee Loan Line"-->
+<!--            parent="employee_loan"-->
+<!--            action="employee_loan_line_action"-->
+<!--            sequence="15"-->
+<!--        />-->
+
+    </data>
+</odoo>

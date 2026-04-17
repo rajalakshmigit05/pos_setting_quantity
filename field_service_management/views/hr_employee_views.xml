@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<record id="view_employee_form_attendance" model="ir.ui.view">
+        <field name="name">hr.employee</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority">110</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="is_available_technician"/>
+            </xpath>
+            <xpath expr="//field[@name='is_available_technician']" position="after">
+                <field name="vehicle_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+</record>
+</odoo>

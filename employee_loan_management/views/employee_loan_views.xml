@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="employee_loan_action" model="ir.actions.act_window">
+            <field name="name">Employee Loan</field>
+            <field name="res_model">employee.loan</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    loan
+                </p>
+            </field>
+        </record>
+
+        <record id="employee_loan_form" model="ir.ui.view">
+            <field name="name">employee.loan.form</field>
+            <field name="model">employee.loan</field>
+            <field name="arch" type="xml">
+
+                <form string="loan_form">
+                    <field name="state"
+               widget="statusbar"
+               options="{'clickable': '1'}" />
+                    <header>
+                        <button name="action_confirm"
+                            type="object"
+                            string="Confirm"
+                            class="btn-primary"
+                          invisible="state != 'draft'" />
+                        <button name="action_generate_installments"
+                            type="object"
+                            string="Generate Installments"
+                            class="btn-primary"
+                          invisible="state != 'approved'"/>
+                        <button name="action_pay"
+                            type="object"
+                            string="Pay"
+                            class="btn-primary"
+                          invisible="state != 'ongoing'"/>
+                    </header>
+
+<!--                    <div class="oe_title">-->
+<!--                            <h1>-->
+<!--                                <field name="number" string="Reference"/>-->
+<!--                            </h1>-->
+<!--                         </div>-->
+                    <sheet>
+                        <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                         type="object"
+                         icon="fa-taxi"
+                          name="action_get_installment_record" >
+                            <field string="Installments" name="loan_count" widget="statinfo"/>
+                </button>
+                </div>
+                        <group>
+                            <field name="name" string="Name"/>
+                            <field name="employee_id"/>
+                            <field name="loan_amount"/>
+                            <field name="installment_count"/>
+
+                            <field name="start_date"/>
+                            <field name="installment_amount"/>
+                            <field name="total_payable"/>
+                            <field name="paid_amount"/>
+                            <field name="balance_amount"/>
+                        </group>
+                        <field name="loan_line_ids">
+                            <list
+                                string="Internal Transfer Order Lines"
+                                editable="bottom">
+                                <field name="employee_loan"/>
+                                <field name="date"/>
+                                <field name="amount"/>
+                                <field name="paid"/>
+                            </list>
+                        </field>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+        <record id="loan_list" model="ir.ui.view">
+            <field name="name">employee.loan.list</field>
+            <field name="model">employee.loan</field>
+            <field name="arch" type="xml">
+                <list string="Request List" >
+                        <field name="name"/>
+<!--                            <field name="name"/>-->
+                            <field name="employee_id" />
+                            <field name="loan_amount"/>
+                </list>
+            </field>
+        </record>
+        <record id="employee_loan_line_action" model="ir.actions.act_window">
+            <field name="name">Employee Loan</field>
+            <field name="res_model">employee.loan.line</field>
+            <field name="view_mode">list</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    loan
+                </p>
+            </field>
+        </record>
+        <record id="loan_list" model="ir.ui.view">
+            <field name="name">employee.loan.line.list</field>
+            <field name="model">employee.loan.line</field>
+            <field name="arch" type="xml">
+                <list string="Request List" >
+                            <field name="employee_loan" />
+                            <field name="date"/>
+                            <field name="amount"/>
+                            <field name="paid"/>
+                </list>
+            </field>
+        </record>
+<!--        <record id="employee_loan_line_form" model="ir.ui.view">-->
+<!--            <field name="name">employee.loan.line.form</field>-->
+<!--            <field name="model">employee.loan.line</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <form string="loan_form">-->
+<!--                    <sheet>-->
+<!--                        <group>-->
+<!--                            <field name="name"/>-->
+<!--                            <field name="employee_id"/>-->
+<!--                            <field name="loan_amount"/>-->
+<!--                            <field name="installment_count"/>-->
+<!--                            <field name="start_date"/>-->
+<!--                        </group>-->
+<!--&lt;!&ndash;                        <field name="loan_line_ids">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <list&ndash;&gt;-->
+<!--&lt;!&ndash;                                string="Internal Transfer Order Lines"&ndash;&gt;-->
+<!--&lt;!&ndash;                                >&ndash;&gt;-->
+<!--&lt;!&ndash;                                <field name="loan_id"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <field name="date"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <field name="amount"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <field name="paid"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </list>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </field>&ndash;&gt;-->
+<!--                    </sheet>-->
+<!--                </form>-->
+<!--            </field>-->
+<!--        </record>-->
+
+    </data>
+
+</odoo>

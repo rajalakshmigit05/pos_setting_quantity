@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-price price')]" position="after" >
+            <t>
+                <i style="margin-left: 3%;" id="clear_icon"
+                   class="fa fa-times-circle"
+                   t-on-click="() => this.onClickRemove()"/>
+            </t>
+        </xpath>
+    </t>
+</templates>
+
+

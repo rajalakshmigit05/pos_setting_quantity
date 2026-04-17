@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_order_form_inherit_vehicle_purchase" model="ir.ui.view">
+        <field name="name">purchase.order.form.purchase.vehicle.repair</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="allowed_vendor_ids" invisible="1"/>
+            </xpath>
+             <xpath expr="//field[@name='partner_id']" position="attributes">
+
+            <attribute name="domain">[('id', 'in', allowed_vendor_ids)]</attribute>
+        </xpath>
+        </field>
+    </record>
+</odoo>

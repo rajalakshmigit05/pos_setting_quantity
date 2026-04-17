@@ -9,11 +9,11 @@ class ProductProduct(models.Model):
 
     partner_id=fields.Many2one('res.partner')
 
-    def action_archive_products(self):
+    @api.model
+    def _action_archive_products(self):
         six_months = fields.Datetime.now() - relativedelta(days=90)
         sale_orders=self.env['sale.order'].search([('state','=','sale'),('date_order','>',six_months)])
         products=self.env['product.product'].search([])
-
         for product in products:
             if product not in sale_orders.order_line.product_id:
                 product.write({'active': False})

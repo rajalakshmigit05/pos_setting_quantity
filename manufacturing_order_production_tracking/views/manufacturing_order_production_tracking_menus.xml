@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <menuitem
+            id="mrp_production"
+            name="MRP Production"
+            sequence="5"
+        />
+        <menuitem
+            id="mrp_production_ext"
+            name="MRP Production Ext"
+            parent="mrp_production"
+            action="mrp_production_action"
+            sequence="10"
+        />
+
+    </data>
+</odoo>

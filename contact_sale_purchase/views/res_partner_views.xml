@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<data>
+<record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.my.blog</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Sale">
+                    <field name="sale_order_id" readonly="1">
+                        <list string="sale order">
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                            <field name="amount_total"/>
+                            <button name="action_view_record_form"
+                    type="object"
+                    string="View"
+                    help="View this record in detail"/>
+                        </list>
+                    </field>
+
+
+                </page>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Purchase">
+                        <field name="purchase_order_id" readonly="1">
+                            <list string="purchase order">
+                                <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                            <field name="amount_total"/>
+
+                            </list>
+                        </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    </data>
+</odoo>
+
+

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="field_service_action" model="ir.actions.act_window">
+            <field name="name">Field Service</field>
+            <field name="res_model">fleet.service.order</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    field
+                </p>
+            </field>
+        </record>
+
+        <record id="fleet_service_order_form" model="ir.ui.view">
+            <field name="name">fleet.service.order.form</field>
+            <field name="model">fleet.service.order</field>
+            <field name="arch" type="xml">
+
+                <form string="loan_form">
+
+                    <header>
+                        <field name="state"
+               widget="statusbar"
+              statusbar_visible="draft,confirmed,in progress,done"/>
+                        <button name="action_confirm"
+                            type="object"
+                            string="Confirm"
+                            class="btn-primary"
+                          invisible="state != 'draft'" />
+                        <button name="action_start_service"
+                            type="object"
+                            string="Start Service"
+                            class="btn-primary"
+                          invisible="state != 'confirmed'"/>
+                        <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            class="btn-primary"
+                          invisible="state == 'done' and state =='cancelled'"/>
+                        <button name="action_checklist"
+                            type="object"
+                            string="Generate Checklist"
+                            class="btn-primary"
+                          invisible="state != 'confirmed'"/>
+                    </header>
+
+                    <sheet>
+
+                        <group>
+                            <field name="name" string="Name"/>
+                            <field name="allowed_product" widget="many2many_tags" invisible="1"/>
+                            <field name="vehicle_id" domain="[('id','in',allowed_product),('service_blocked','=',False)]"/>
+                            <field name="technician_id"/>
+                            <field name="service_date"/>
+                            <field name="parts_total"/>
+                            <field name="labour_cost"/>
+                            <field name="grand_total"/>
+                            <field name="checklist_progresss"/>
+                            <field name="type_ids" widget="many2many_tags" />
+
+                        </group>
+                        <notebook>
+                        <page string="Parts">
+                        <field name="part_ids">
+                            <list
+                                string="Part Lines"
+                                editable="bottom">
+                                <field name="order_id"/>
+                                <field name="product_id"/>
+                                <field name="quantity"/>
+                                <field name="unit_price"/>
+                            </list>
+                        </field>
+                        </page>
+                        <page string="checklist">
+                        <field name="checklist_ids">
+                            <list
+                                string="Checklist Lines"
+                                editable="bottom">
+                                <field name="order_id"/>
+                                <field name="task_name"/>
+                                <field name="is_done"/>
+                                <field name="note"/>
+                            </list>
+                        </field>
+                        </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+        <record id="fleet_service_order_list" model="ir.ui.view">
+            <field name="name">fleet.service.order.list</field>
+            <field name="model">fleet.service.order</field>
+            <field name="arch" type="xml">
+                <list string="service List" >
+                        <field name="name"/>
+                            <field name="vehicle_id"/>
+                            <field name="technician_id"/>
+                            <field name="service_date"/>
+                </list>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

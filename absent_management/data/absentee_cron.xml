@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+    <record id="hr_attendance_absence_cron" model="ir.cron">
+            <field name="name">Attendance: Detect Absences for employees</field>
+            <field name="model_id" ref="model_absent_model"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_absence_detection()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+        </record>
+    </data>
+</odoo>
+

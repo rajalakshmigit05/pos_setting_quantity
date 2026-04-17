@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <menuitem
+            id="fleet_service"
+            name="Fleet Service"
+            sequence="5"
+        />
+        <menuitem
+            id="fleet_service_id"
+            name="Fleet Service Form"
+            parent="fleet_service"
+            action="field_service_action"
+            sequence="10"
+        />
+
+    </data>
+</odoo>
