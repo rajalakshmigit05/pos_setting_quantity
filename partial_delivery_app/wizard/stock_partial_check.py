@@ -1,8 +1,8 @@
 from odoo import api, exceptions, fields, models, _
 
 
-class WizardWarning(models.TransientModel):
-    _name = 'wizard.warning'
+class StockPartialCheck(models.TransientModel):
+    _name = 'stock.partial.check'
 
 
     message = fields.Char(string="Message",default=" The quantity in the transfer should be between minimum tolerance level and maximum tolerance level"

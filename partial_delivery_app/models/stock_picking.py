@@ -5,23 +5,28 @@ class StockPickingCustom(models.Model):
 
     def button_validate(self):
         for picking in self:
+            if self.env.user.has_group('.group_request_manager'):
+                print("LLLLLLL")
             if picking.origin:
                 sale_order = self.env['sale.order'].search([('name', '=', picking.origin)])
-                if sale_order and sale_order.partner_id.tolerance:
-                    tolerance_value = sale_order.partner_id.tolerance
 
-                    for rec in picking.move_ids:
-                        product_quantity = sale_order.order_line.product_uom_qty
-                        min_dquantity=abs(product_quantity-tolerance_value)
-                        max_dquantity=abs(product_quantity+tolerance_value)
-                        print(min_dquantity,max_dquantity)
-                        if rec.quantity<min_dquantity or rec.quantity>max_dquantity:
-                            return {
-                                'name': _('Tolerance Warning'),
-                                'type': 'ir.actions.act_window',
-                                'res_model': 'wizard.warning',
-                                'view_mode': 'form',
-                                'target': 'new',
-                            }
+
+                for rec in picking.move_ids:
+                    product_quantity = sale_order.order_line.product_uom_qty
+                    product_qty_available = rec.product_id.qty_available
+                    print(product_qty_available,"product_id,..")
+                    print(product_quantity,"product_quantity....")
+
+                    if product_quantity>product_qty_available and rec.product_id.restrict_delivery and self.env.user.has_group('partial_delivery_app.group_request_manager'):
+                        return {
+                            'name': _('Tolerance Warning'),
+                            'type': 'ir.actions.act_window',
+                            'res_model': 'stock.partial.check',
+                            'view_mode': 'form',
+                            'target': 'new',
+                        }
 
         return super(StockPickingCustom, self).button_validate()
+
+    def approve_delivery(self):
+        print("approve_delivery")

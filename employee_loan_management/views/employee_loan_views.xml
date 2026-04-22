@@ -64,6 +64,9 @@
                             <field name="total_payable"/>
                             <field name="paid_amount"/>
                             <field name="balance_amount"/>
+                            <field name="source_document"/>
+                            <field name="total_amount"/>
+                            <field name="currency_id"/>
                         </group>
                         <field name="loan_line_ids">
                             <list

@@ -1,14 +1,11 @@
 {
 
-    'name': 'Employee Loan Management',
+    'name': 'Test Custom Module',
     'application': True,
-    'depends': ['base','mail','hr','product','sale'],
-    'data':[
-            'security/ir.model.access.csv',
-            'data/ir_sequence_data.xml',
-            'views/employee_loan_menus.xml',
-            'views/employee_loan_views.xml',
-            'views/hr_employee_views.xml',
-            # 'views/employee_loan_line_views.xml'
-        ]
+    'auto_install': True,
+    'application': True,
+    'data': [
+        'views/test_model_views.xml',
+    ]
+    # 'depends':['hr']
 }

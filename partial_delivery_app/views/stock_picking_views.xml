@@ -5,8 +5,12 @@
             <field name="model">stock.picking</field>
             <field name="inherit_id" ref="stock.view_picking_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='move_ids']/list" position="inside">
-                    <field name="tolerance" widget="percentage"/>
+                <xpath expr="//header" position="inside">
+                    <button name="approve_delivery"
+                            type="object"
+                            string="Approve"
+                            class="btn-primary"
+                           />
                 </xpath>
             </field>
         </record>

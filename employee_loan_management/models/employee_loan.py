@@ -15,6 +15,9 @@ class EmployeeLoan(models.Model):
             if vals.get('name', _('New')) == _('New'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('repair.repair') or 'New'
         return super().create(vals_list)
+
+
+
     employee_id = fields.Many2one('hr.employee', string="Employee",domain="[('loan_not_allowed', '=', False)]")
     loan_amount = fields.Float(string="Loan Amount")
     installment_count = fields.Integer(string="Installment Count")
@@ -30,6 +33,16 @@ class EmployeeLoan(models.Model):
     loan_count=fields.Integer(string="Installments",compute="_compute_loan_count")
     paid_amount=fields.Float(string="Paid",compute="_compute_paid_amount")
     balance_amount=fields.Integer(string="Balance",compute="_compute_balance_amount")
+    source_document = fields.Reference(selection=[('sale.order', 'Sale Order'),
+                                                  ('purchase.order', 'Purchase Order'),
+                                                  ('account.move', 'Invoice')],
+                                       string="Source Document")
+    total_amount = fields.Monetary(
+        string="Total Amount",
+        currency_field='currency_id',
+        digits=(12, 2)
+    )
+    currency_id = fields.Many2one('res.currency', string="Currency")
 
     @api.onchange('loan_amount','installment_count')
     def _compute_installment_amount(self):
