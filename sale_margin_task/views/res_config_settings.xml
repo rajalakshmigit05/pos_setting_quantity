@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_ui" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sale</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="10"/>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                        <setting string="Margin Threshold" help="Margin Threshold Fix !!" id="margin_threshold_setting">
+                            <field name="custom_float_threshold" widget="percentage"/>
+                        </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

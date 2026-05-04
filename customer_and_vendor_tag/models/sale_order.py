@@ -10,6 +10,9 @@ class SaleOrder(models.Model):
     def _compute_allowed_partner_id(self):
         for record in self:
             param = self.env['ir.config_parameter'].sudo().get_param('res.config.settings.customer_tag_ids')
+            margin=self.env['ir.config_parameter'].sudo().get_param('res.config.settings.margin_thresholds')
+            print(margin,"Marrrr")
+
             if param:
                     tag_ids= literal_eval(param)
 

@@ -12,6 +12,11 @@
                             <field name="customer_tag_ids" widget="many2many_tags"/>
                         </setting>
             </xpath>
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                        <setting string="Margin Threshold" help="Margin Threshold Fix !!" id="margin_threshold_setting">
+                            <field name="margin_thresholds"/>
+                        </setting>
+            </xpath>
         </field>
     </record>
 

@@ -1,0 +1,39 @@
+<odoo>
+    <record id="product_record" model="ir.actions.act_window">
+        <field name="name">Product Records</field>
+        <field name="res_model">product.view</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">
+            {
+                "search_default_groupby_name": 1
+            }
+        </field>
+        <field name="help">
+        </field>
+    </record>
+
+    <record id="view_product_list" model="ir.ui.view">
+            <field name="name">product.view.list</field>
+            <field name="model">product.view</field>
+            <field name="arch" type="xml">
+           <list string="Product List">
+<!--               <field name="absence_date"/>-->
+<!--                <field name="employee_id"/>-->
+<!--                <field name="company_id" groups="base.group_multi_company"/>-->
+            </list>
+            </field>
+    </record>
+    <record id="view_product_form" model="ir.ui.view">
+            <field name="name">product.view.form</field>
+            <field name="model">product.view</field>
+            <field name="arch" type="xml">
+           <form string="Product form">
+<!--               <field name="absence_date"/>-->
+<!--                <field name="employee_id"/>-->
+<!--                <field name="company_id" groups="base.group_multi_company"/>-->
+            </form>
+            </field>
+    </record>
+
+</odoo>
+

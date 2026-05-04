@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-img')]" position="after">
+            <div class="text-muted" style="font-size:10px;">
+                Qty: <t t-esc="props.product.qty_pos_location"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

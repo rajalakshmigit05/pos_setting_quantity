@@ -10,7 +10,5 @@
         <field name="binding_model_id" ref="vehicle_repair_management.model_vehicle_repair"/>
         <field name="binding_type">report</field>
     </record>
-
-
 </odoo>
 

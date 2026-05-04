@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+       <record id="group_access_restrict" model="res.groups">
+           <field name="name">Product Access Restrict</field>
+       </record>
+</odoo>

@@ -10,7 +10,7 @@
             id="employee_loan_id"
             name="Employee Loan Form"
             parent="employee_loan"
-            action="employee_loan_action"
+            action="employee_loan_action"   
             sequence="10"
         />
 <!--           <menuitem-->
